@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="فندق النسر الملكي - تجربة فخمة لا تُنسى في قلب المدينة">
+    <title>فندق النسر الملكي | Royal Eagle Hotel</title>
+    
+    <!-- Google Fonts: Cairo for Arabic/Headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ========================================
+        1. CSS VARIABLES & RESET
+        ========================================
+        */
+        :root {
+            /* Colors */
+            --primary-color: #0f172a; /* Dark Blue */
+            --secondary-color: #1e293b; /* Lighter Dark Blue */
+            --accent-color: #c5a059; /* Gold */
+            --accent-hover: #b08d45;
+            --text-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --bg-light: #ffffff;
+            --bg-off-white: #f1f5f9;
+            --overlay: rgba(15, 23, 42, 0.7);
+            
+            /* Shadows & Effects */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-gold: 0 4px 15px rgba(197, 160, 89, 0.3);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+            
+            /* Typography */
+            --font-main: 'Cairo', sans-serif;
+            
+            /* Transitions */
+            --transition: all 0.3s ease-in-out;
+            --transition-slow: all 0.6s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; display: block; }
+        button { cursor: pointer; border: none; font-family: var(--font-main); }
+
+        /* Scrollbar Customization */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--primary-color); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
+
+        /* Utility Classes */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-padding { padding: 80px 0; }
+        .text-center { text-align: center; }
+        .text-gold { color: var(--accent-color); }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: white;
+            font-weight: 700;
+            border-radius: 4px;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--primary-color);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn:hover::before { width: 100%; }
+        .btn:hover { color: var(--accent-color); }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* ========================================
+        2. HEADER & NAVIGATION
+        ========================================
+        */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+
+        .header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .logo i { color: var(--accent-color); font-size: 2rem; }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after { width: 100%; }
+        .nav-link.active { color: var(--accent-color); }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1.8rem;
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 992px) {
+            .hamburger { display: block; }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--secondary-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            }
+
+            .nav-menu.active { right: 0; }
+        }
+
+        /* ========================================
+        3. HERO SECTION
+        ========================================
+        */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========================================
+        4. ABOUT SECTION
+        ========================================
+        */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 90%;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-img-badge {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            background: var(--accent-color);
+            padding: 30px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .badge-number { font-size: 2.5rem; font-weight: 900; display: block; line-height: 1; }
+        .badge-text { font-size: 0.9rem; }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-features {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-item { display: flex; align-items: center; gap: 10px; }
+        .feature-item i { color: var(--accent-color); }
+
+        /* ========================================
+        5. ROOMS SECTION
+        ========================================
+        */
+        .rooms { background-color: var(--bg-off-white); }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .room-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+
+        .room-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .room-card:hover .room-image img { transform: scale(1.1); }
+
+        .room-price {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .room-details { padding: 25px; }
+
+        .room-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .room-features {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .room-features span { display: flex; align-items: center; gap: 5px; }
+
+        .room-description {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .room-btn { width: 100%; text-align: center; }
+
+        /* ========================================
+        6. SERVICES SECTION
+        ========================================
+        */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .service-card:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .service-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .service-text { color: var(--text-gray); transition: var(--transition); }
+
+        .service-card:hover .service-title,
+        .service-card:hover .service-text { color: var(--text-light); }
+        .service-card:hover .service-icon { transform: scale(1.1); }
+
+        /* ========================================
+        7. RESTAURANT & MENU
+        ========================================
+        */
+        .restaurant {
+            background: linear-gradient(rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.9)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            color: white;
+        }
+
+        .restaurant .section-title h2 { color: white; }
+        .restaurant .section-title p { color: #ccc; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .menu-info h4 { font-size: 1.2rem; margin-bottom: 5px; color: var(--accent-color); }
+        .menu-info p { font-size: 0.9rem; color: #ccc; }
+        .menu-price { font-size: 1.2rem; font-weight: 700; color: white; }
+
+        /* ========================================
+        8. GALLERY (MASONRY)
+        ========================================
+        */
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 20px;
+        }
+
+        .gallery-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(197, 160, 89, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay i { font-size: 2rem; color: white; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox.active { display: flex; animation: fadeIn 0.3s; }
+        .lightbox-img { max-height: 90vh; max-width: 90vw; border: 5px solid white; }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+        }
+
+        /* ========================================
+        9. TESTIMONIALS
+        ========================================
+        */
+        .testimonials { background: var(--bg-off-white); }
+        
+        .testimonial-slider {
+            display: flex;
+            overflow-x: hidden; /* Changed from auto to hidden to enforce auto-scroll look, user can still grab if implemented */
+            gap: 30px;
+            padding: 20px;
+            /* scroll-behavior: smooth; REMOVED for infinite loop effect */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            cursor: grab; /* Add cursor to indicate interaction */
+        }
+        .testimonial-slider::-webkit-scrollbar { display: none; }
+        .testimonial-slider:active { cursor: grabbing; }
+
+        .testimonial-card {
+            min-width: 350px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .client-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .stars { color: #f59e0b; font-size: 0.9rem; }
+        .review-text { font-style: italic; color: var(--text-gray); }
+
+        /* ========================================
+        10. BOOKING FORM
+        ========================================
+        */
+        .booking-section {
+            background: white;
+            position: relative;
+        }
+
+        .booking-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: var(--font-main);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+        }
+
+        .price-display {
+            grid-column: 1 / -1;
+            background: var(--bg-off-white);
+            padding: 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .total-price { color: var(--accent-color); font-size: 1.5rem; }
+
+        /* ========================================
+        11. CONTACT & FOOTER
+        ========================================
+        */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-info p { margin-bottom: 20px; color: #cbd5e1; }
+        
+        .social-links { display: flex; gap: 15px; }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover { background: var(--accent-color); }
+
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--accent-color); padding-right: 5px; }
+
+        .copyright {
+            padding: 20px 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Success Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #10b981;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(100px);
+            transition: var(--transition);
+            z-index: 2000;
+        }
+        .toast.show { transform: translateY(0); }
+
+        /* Animation Classes */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .about-grid, .menu-grid { grid-template-columns: 1fr; }
+            .gallery-grid { column-count: 2; }
+            .booking-container { margin-top: 0; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-hotel"></i>
+                النسر الملكي
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#about" class="nav-link">عن الفندق</a></li>
+                    <li><a href="#rooms" class="nav-link">الغرف</a></li>
+                    <li><a href="#services" class="nav-link">الخدمات</a></li>
+                    <li><a href="#gallery" class="nav-link">المعرض</a></li>
+                    <li><a href="#contact" class="nav-link">تواصل معنا</a></li>
+                    <li><a href="#booking" class="btn">احجز الآن</a></li>
+                </ul>
+            </nav>
+
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-subtitle">فخامة وتاريخ</span>
+            <h1 class="hero-title">فندق النسر الملكي</h1>
+            <p class="hero-text">استمتع بتجربة إقامة استثنائية تجمع بين الرفاهية العصرية والأصالة العربية في قلب المدينة.</p>
+            <a href="#booking" class="btn">اكتشف الغرف</a>
+        </div>
+    </section>
+
+    <!-- Booking Section (Moved up for better UX flow) -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="booking-container fade-in-section">
+                <div class="section-title">
+                    <h2>حجز إقامتك</h2>
+                </div>
+                <form id="booking-form" class="booking-form">
+                    <div class="form-group">
+                        <label>تاريخ الوصول</label>
+                        <input type="date" class="form-control" id="check-in" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ المغادرة</label>
+                        <input type="date" class="form-control" id="check-out" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الغرفة</label>
+                        <select class="form-control" id="room-type">
+                            <option value="150" data-name="غرفة عادية">غرفة عادية ($150)</option>
+                            <option value="250" data-name="غرفة ديلوكس">غرفة ديلوكس ($250)</option>
+                            <option value="500" data-name="جناح ملكي">جناح ملكي ($500)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الضيوف</label>
+                        <select class="form-control" id="guests">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" class="form-control" placeholder="الاسم..." required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; height: 50px;">تأكيد الحجز</button>
+                    
+                    <div class="price-display">
+                        <span>إجمالي التكلفة المتوقعة:</span>
+                        <span class="total-price" id="total-price">$0</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrapper fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Hotel Interior" class="about-img-main">
+                    <div class="about-img-badge">
+                        <span class="badge-number">25</span>
+                        <span class="badge-text">عاماً من التميز</span>
+                    </div>
+                </div>
+                <div class="about-content fade-in-section">
+                    <div class="section-title" style="text-align: right;">
+                        <p>قصتنا</p>
+                        <h2>أكثر من مجرد فندق</h2>
+                    </div>
+                    <p class="text-gray">منذ تأسيسه في عام 1999، وضع فندق النسر الملكي معايير جديدة للضيافة الفاخرة. نحن نؤمن بأن الخدمة الممتازة هي فن، ونسعى جاهدين لتوفير بيئة هادئة ومريحة لضيوفنا الكرام.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>موقع استراتيجي</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>طاقم محترف</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>خصوصية تامة</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>أمان على مدار الساعة</span>
+                        </div>
+                    </div>
+                    <br>
+                    <a href="#contact" class="btn-outline btn">اقرأ المزيد</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="section-padding rooms" id="rooms">
+        <div class="container">
+            <div class="section-title fade-in-section">
+                <p>إقامة فاخرة</p>
+                <h2>اختر غرفتك المثالية</h2>
+            </div>
+
+            <div class="rooms-grid">
+                <!-- Room 1 -->
+                <div class="room-card fade-in-section">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Standard Room">
+                        <span class="room-price">$150 / ليلة</span>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">غرفة عادية</h3>
+                        <div class="room-features">
+                            <span><i class="fa-solid fa-bed"></i> سرير مزدوج</span>
+                            <span><i class="fa-solid fa-maximize"></i> 30m²</span>
+                        </div>
+                        <p class="room-description">غرفة مريحة بتصميم عصري وإطلالة هادئة، مثالية للمسافرين المنفردين أو الأزواج.</p>
+                        <button class="btn room-btn" onclick="selectRoom('150')">احجز الآن</button>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="room-card fade-in-section">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Deluxe Room">
+                        <span class="room-price">$250 / ليلة</span>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">غرفة ديلوكس</h3>
+                        <div class="room-features">
+                            <span><i class="fa-solid fa-bed"></i> سرير كينج</span>
+                            <span><i class="fa-solid fa-maximize"></i> 45m²</span>
+                        </div>
+                        <p class="room-description">مساحة أوسع مع شرفة خاصة وإطلالة بانورامية على المدينة، وتجهيزات فاخرة.</p>
+                        <button class="btn room-btn" onclick="selectRoom('250')">احجز الآن</button>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="room-card fade-in-section">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Royal Suite">
+                        <span class="room-price">$500 / ليلة</span>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">جناح ملكي</h3>
+                        <div class="room-features">
+                            <span><i class="fa-solid fa-layer-group"></i> غرفتين</span>
+                            <span><i class="fa-solid fa-maximize"></i> 90m²</span>
+                        </div>
+                        <p class="room-description">قمة الفخامة. صالة معيشة منفصلة، جاكوزي خاص، وخدمة خادم شخصي.</p>
+                        <button class="btn room-btn" onclick="selectRoom('500')">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding" id="services">
+        <div class="container">
+            <div class="section-title fade-in-section">
+                <p>راحتك أولويتنا</p>
+                <h2>خدمات الفندق</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in-section">
+                    <i class="fa-solid fa-wifi service-icon"></i>
+                    <h3 class="service-title">واي فاي مجاني</h3>
+                    <p class="service-text">إنترنت عالي السرعة في جميع الغرف والمرافق.</p>
+                </div>
+                <div class="service-card fade-in-section">
+                    <i class="fa-solid fa-person-swimming service-icon"></i>
+                    <h3 class="service-title">مسبح خارجي</h3>
+                    <p class="service-text">مسبح مدفأ مع منطقة استرخاء وإطلالة رائعة.</p>
+                </div>
+                <div class="service-card fade-in-section">
+                    <i class="fa-solid fa-spa service-icon"></i>
+                    <h3 class="service-title">مركز سبا</h3>
+                    <p class="service-text">جلسات مساج وعناية بالجسم لاستعادة حيويتك.</p>
+                </div>
+                <div class="service-card fade-in-section">
+                    <i class="fa-solid fa-utensils service-icon"></i>
+                    <h3 class="service-title">خدمة غرف 24/7</h3>
+                    <p class="service-text">قائمة طعام متنوعة تصلك إلى غرفتك في أي وقت.</p>
+                </div>
+                <div class="service-card fade-in-section">
+                    <i class="fa-solid fa-dumbbell service-icon"></i>
+                    <h3 class="service-title">صالة رياضية</h3>
+                    <p class="service-text">أحدث الأجهزة الرياضية للحفاظ على لياقتك.</p>
+                </div>
+                <div class="service-card fade-in-section">
+                    <i class="fa-solid fa-car service-icon"></i>
+                    <h3 class="service-title">مواقف سيارات</h3>
+                    <p class="service-text">مواقف آمنة ومجانية لجميع نزلاء الفندق.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Section -->
+    <section class="section-padding restaurant" id="restaurant">
+        <div class="container">
+            <div class="section-title fade-in-section">
+                <p>تذوق الفخامة</p>
+                <h2>مطعم السفير</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="menu-preview fade-in-section">
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="menu-info">
+                                <h4>ستيك ريب آي</h4>
+                                <p>لحم بقر واغيو مشوي، صلصة الفطر</p>
+                            </div>
+                            <span class="menu-price">$45</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-info">
+                                <h4>سلمون مشوي</h4>
+                                <p>هليون، ليمون، أعشاب طازجة</p>
+                            </div>
+                            <span class="menu-price">$32</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-info">
+                                <h4>ريزوتو بالمأكولات البحرية</h4>
+                                <p>روبيان، محار، زعفران</p>
+                            </div>
+                            <span class="menu-price">$28</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-info">
+                                <h4>سلطة سيزر ملكية</h4>
+                                <p>خس روماني، بارميزان، دجاج مشوي</p>
+                            </div>
+                            <span class="menu-price">$18</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant-img fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="border-radius: 10px; border: 2px solid var(--accent-color);" alt="Restaurant Dish">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section-padding" id="gallery">
+        <div class="container">
+            <div class="section-title fade-in-section">
+                <p>جولة في الفندق</p>
+                <h2>معرض الصور</h2>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hotel View">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Lobby">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pool">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bedroom">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cafe">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bathroom">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title fade-in-section">
+                <h2>آراء العملاء</h2>
+            </div>
+            
+            <div class="testimonial-slider fade-in-section">
+                <div class="testimonial-card">
+                    <div class="client-info">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="client-img">
+                        <div>
+                            <h4>أحمد محمد</h4>
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"تجربة رائعة بكل المقاييس. طاقم العمل ودود جداً والغرف نظيفة وفاخرة. سأعود بالتأكيد."</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="client-info">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="client-img">
+                        <div>
+                            <h4>سارة علي</h4>
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"موقع الفندق ممتاز قريب من كل شيء. الإفطار كان متنوعاً ولذيذاً. أنصح به للعائلات."</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="client-info">
+                        <img src="https://randomuser.me/api/portraits/men/86.jpg" alt="Client" class="client-img">
+                        <div>
+                            <h4>خالد يوسف</h4>
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"الجناح الملكي كان خيالياً! شكراً لكم على حسن الضيافة والاهتمام بالتفاصيل."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <a href="#" class="logo" style="margin-bottom: 20px; display: inline-flex;">
+                        <i class="fa-solid fa-hotel"></i>
+                        النسر الملكي
+                    </a>
+                    <p>فندق النسر الملكي، حيث تلتقي الفخامة بالراحة. وجهتك الأولى لإقامة لا تُنسى.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-contact">
+                    <h3 style="color:white; margin-bottom: 20px;">تواصل معنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot" style="margin-left:10px; color:var(--accent-color)"></i> وسط المدينة، شارع الملك، دبي</li>
+                        <li><i class="fa-solid fa-phone" style="margin-left:10px; color:var(--accent-color)"></i> +971 4 123 4567</li>
+                        <li><i class="fa-solid fa-envelope" style="margin-left:10px; color:var(--accent-color)"></i> info@royaleagle.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-nav">
+                    <h3 style="color:white; margin-bottom: 20px;">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">عن الفندق</a></li>
+                        <li><a href="#rooms">الغرف والأجنحة</a></li>
+                        <li><a href="#restaurant">المطعم</a></li>
+                        <li><a href="#services">الخدمات</a></li>
+                        <li><a href="#privacy">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 فندق النسر الملكي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="Zoomed Image" class="lightbox-img">
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-check-circle"></i> تم إرسال طلب الحجز بنجاح!
+    </div>
+
+    <!-- Javascript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* ========================================
+            1. NAVIGATION Logic
+            ========================================
+            */
+            const header = document.getElementById('header');
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // Sticky Header
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile Menu Toggle
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if(navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close menu when clicking a link
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    hamburger.querySelector('i').classList.remove('fa-xmark');
+                    hamburger.querySelector('i').classList.add('fa-bars');
+                });
+            });
+
+            /* ========================================
+            2. BOOKING LOGIC & CALCULATOR
+            ========================================
+            */
+            const checkIn = document.getElementById('check-in');
+            const checkOut = document.getElementById('check-out');
+            const roomType = document.getElementById('room-type');
+            const totalPriceEl = document.getElementById('total-price');
+            const bookingForm = document.getElementById('booking-form');
+            const toast = document.getElementById('toast');
+
+            // Set minimum dates
+            const today = new Date().toISOString().split('T')[0];
+            checkIn.min = today;
+            
+            checkIn.addEventListener('change', () => {
+                checkOut.min = checkIn.value;
+                calculatePrice();
+            });
+
+            checkOut.addEventListener('change', calculatePrice);
+            roomType.addEventListener('change', calculatePrice);
+
+            function calculatePrice() {
+                if (checkIn.value && checkOut.value) {
+                    const start = new Date(checkIn.value);
+                    const end = new Date(checkOut.value);
+                    const diffTime = Math.abs(end - start);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                    
+                    if (diffDays > 0) {
+                        const pricePerNight = parseInt(roomType.value);
+                        const total = diffDays * pricePerNight;
+                        totalPriceEl.textContent = `$${total}`;
+                    } else {
+                        totalPriceEl.textContent = '$0';
+                    }
+                }
+            }
+
+            // Form Submission
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Simple validation check
+                if(checkIn.value && checkOut.value) {
+                    showToast();
+                    bookingForm.reset();
+                    totalPriceEl.textContent = '$0';
+                }
+            });
+
+            function showToast() {
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            /* ========================================
+            3. LIGHTBOX GALLERY
+            ========================================
+            */
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = lightbox.querySelector('.lightbox-img');
+            const lightboxClose = lightbox.querySelector('.lightbox-close');
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const imgSrc = item.querySelector('img').src;
+                    lightboxImg.src = imgSrc;
+                    lightbox.classList.add('active');
+                });
+            });
+
+            lightboxClose.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            /* ========================================
+            4. SCROLL ANIMATIONS (Intersection Observer)
+            ========================================
+            */
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            /* ========================================
+            5. EXTERNAL TRIGGER HELPER
+            ========================================
+            */
+            // Function to be called from "Book Now" buttons in room cards
+            window.selectRoom = function(priceValue) {
+                // Scroll to booking
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+                // Set value
+                roomType.value = priceValue;
+                // Highlight select (visual cue)
+                roomType.style.borderColor = 'var(--accent-color)';
+                setTimeout(() => {
+                    roomType.style.borderColor = '#ddd';
+                }, 1000);
+                calculatePrice();
+            }
+
+            /* ========================================
+            6. TESTIMONIALS AUTO SCROLL
+            ========================================
+            */
+            const testimonialSlider = document.querySelector('.testimonial-slider');
+            
+            // 1. Clone cards for infinite loop effect
+            const originalCards = Array.from(testimonialSlider.children);
+            originalCards.forEach(card => {
+                const clone = card.cloneNode(true);
+                testimonialSlider.appendChild(clone);
+            });
+
+            // 2. Auto Scroll Variables
+            let scrollAmount = 0;
+            const scrollSpeed = 0.8; // Adjust speed here
+            let isHovered = false;
+            let animationId;
+
+            // 3. Pause on Hover
+            testimonialSlider.addEventListener('mouseenter', () => isHovered = true);
+            testimonialSlider.addEventListener('mouseleave', () => isHovered = false);
+            
+            // 4. Touch/Drag logic (Simple implementation)
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            testimonialSlider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                isHovered = true; // Pause auto scroll while dragging
+                testimonialSlider.classList.add('active');
+                startX = e.pageX - testimonialSlider.offsetLeft;
+                scrollLeft = testimonialSlider.scrollLeft;
+            });
+
+            testimonialSlider.addEventListener('mouseleave', () => {
+                isDown = false;
+                isHovered = false;
+            });
+
+            testimonialSlider.addEventListener('mouseup', () => {
+                isDown = false;
+                isHovered = false; // Resume auto scroll
+            });
+
+            testimonialSlider.addEventListener('mousemove', (e) => {
+                if(!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - testimonialSlider.offsetLeft;
+                const walk = (x - startX) * 2; // Scroll-fast
+                testimonialSlider.scrollLeft = scrollLeft - walk;
+            });
+
+            // 5. Animation Loop
+            function animateScroll() {
+                if (!isHovered && !isDown) {
+                    testimonialSlider.scrollLeft += scrollSpeed;
+                    
+                    // Logic for Infinite Loop
+                    // If we've scrolled past the first set of cards (halfway point approximately)
+                    if (testimonialSlider.scrollLeft >= (testimonialSlider.scrollWidth / 2)) {
+                        testimonialSlider.scrollLeft = 0;
+                    }
+                }
+                animationId = requestAnimationFrame(animateScroll);
+            }
+
+            // Start Animation
+            animateScroll();
+
+        });
+    </script>
+</body>
+</html>
